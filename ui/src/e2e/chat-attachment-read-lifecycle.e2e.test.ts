@@ -55,6 +55,50 @@ async function pastePng(composer: Locator): Promise<void> {
   }, ONE_PIXEL_PNG_B64);
 }
 
+async function waitForPersistedAttachmentDraft(page: Page, expectedText: string): Promise<void> {
+  await page.waitForFunction(async (text) => {
+    const database = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open("openclaw-control-ui", 1);
+      request.addEventListener("success", () => resolve(request.result), { once: true });
+      request.addEventListener(
+        "error",
+        () => reject(request.error ?? new Error("IndexedDB open failed")),
+        { once: true },
+      );
+    });
+    try {
+      if (!database.objectStoreNames.contains("composerDrafts")) {
+        return false;
+      }
+      const records = await new Promise<unknown[]>((resolve, reject) => {
+        const request = database
+          .transaction("composerDrafts", "readonly")
+          .objectStore("composerDrafts")
+          .getAll();
+        request.addEventListener("success", () => resolve(request.result), { once: true });
+        request.addEventListener(
+          "error",
+          () => reject(request.error ?? new Error("IndexedDB read failed")),
+          { once: true },
+        );
+      });
+      return records.some((value) => {
+        if (!value || typeof value !== "object") {
+          return false;
+        }
+        const record = value as { attachments?: unknown; text?: unknown };
+        return (
+          record.text === text &&
+          Array.isArray(record.attachments) &&
+          record.attachments.length === 1
+        );
+      });
+    } finally {
+      database.close();
+    }
+  }, expectedText);
+}
+
 suite.define(() => {
   it("restores isolated session drafts across fresh pages and retires sent or removed attachments", async () => {
     const firstSession = "agent:main:restart-session-a";
@@ -108,6 +152,8 @@ suite.define(() => {
           buffer: Buffer.from("remove this attachment"),
         });
       await expect.poll(() => activeAttachments(firstPage).count()).toBe(1);
+      await waitForPersistedAttachmentDraft(firstPage, "restart draft A with image");
+      await waitForPersistedAttachmentDraft(firstPage, "restart draft B with removable file");
       await firstPage.close();
 
       const restoredPage = await context.newPage();
