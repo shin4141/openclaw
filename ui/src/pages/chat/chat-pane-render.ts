@@ -52,6 +52,7 @@ import {
 import { activeQueuedMessageEdit } from "./queued-message-edit.ts";
 import { hasAbortableSessionRun } from "./run-lifecycle.ts";
 import { scheduleChatScroll } from "./scroll.ts";
+import { SIDEBAR_NARROW_BREAKPOINT_PX } from "./sidebar-layout.ts";
 import { resolveActiveRunOutputTokens, resolveChatProjectionRunId } from "./tool-stream.ts";
 import { configureToolTitleFetcher } from "./tool-titles.ts";
 import { workspaceResultConflictFromPlacement } from "./workspace-conflict.ts";
@@ -194,21 +195,15 @@ export class ChatPane extends ChatPaneLayoutRender {
           ? t("chat.catalog.remoteViewOnly")
           : t("chat.catalog.unsupportedViewOnly")
         : null;
-    const {
-      backgroundTasks,
-      closePanelSlot,
-      hasPanelSlot,
-      openPanelSlot,
-      progressCardInRail,
-      sessionWorkspace,
-    } = createChatPaneRails({
-      state,
-      sidebarLayout,
-      paneWidth: this.paneWidth,
-      presentationId: this.presentationId,
-      gatewaySnapshot,
-      setObserverVisibility: this.setSessionObserverVisibility,
-    });
+    const { backgroundTasks, closePanelSlot, openPanelSlot, progressCardInRail, sessionWorkspace } =
+      createChatPaneRails({
+        state,
+        sidebarLayout,
+        paneWidth: this.paneWidth,
+        presentationId: this.presentationId,
+        gatewaySnapshot,
+        setObserverVisibility: this.setSessionObserverVisibility,
+      });
     const selfUser = resolveCurrentSelfUser({
       snapshotUser: gatewaySnapshot.selfUser,
       presenceEntries: readPresenceEntries(gatewaySnapshot.hello?.snapshot),

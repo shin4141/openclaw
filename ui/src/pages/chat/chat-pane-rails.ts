@@ -1,4 +1,5 @@
 import { isDesktopPanelAvailable } from "../../app/app-shell-chrome.ts";
+import type { ChatPageHost } from "./chat-state-host.ts";
 import { createBackgroundTasksProps } from "./components/chat-background-tasks.ts";
 import { detailSlotOpen } from "./components/chat-detail-slot.ts";
 import { createSessionWorkspaceProps } from "./components/chat-session-workspace.ts";
@@ -10,13 +11,12 @@ import {
   type SidebarSlotId,
 } from "./sidebar-layout.ts";
 
-type ChatPaneRailState = Parameters<typeof createSessionWorkspaceProps>[0];
 type ChatPaneSidebarLayout = Parameters<typeof isSidebarSlotVisible>[0];
 type ChatPaneGatewaySnapshot = Parameters<typeof isDesktopPanelAvailable>[0];
 
 /** Builds the two rail models and their shared sidebar slot controls. */
 export function createChatPaneRails(params: {
-  state: ChatPaneRailState;
+  state: ChatPageHost;
   sidebarLayout: ChatPaneSidebarLayout;
   paneWidth: number;
   presentationId: string;
@@ -76,7 +76,6 @@ export function createChatPaneRails(params: {
   return {
     backgroundTasks,
     closePanelSlot,
-    hasPanelSlot,
     openPanelSlot,
     progressCardInRail,
     sessionWorkspace,
