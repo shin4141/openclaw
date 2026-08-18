@@ -215,6 +215,7 @@ export const en: TranslationMap = {
       browseAllTitle: "More channels…",
       browseAllSubtitle: "Browse every available channel, including installable plugins.",
       runSetup: "Run setup",
+      adminRequired: "Browsing only. Channel setup requires operator.admin access.",
       saveBeforeSetup:
         "You have unsaved channel config changes. Save or reload them before running guided setup.",
     },
@@ -543,6 +544,13 @@ export const en: TranslationMap = {
     succeeded: "Gateway updated and restarted.",
   },
   devices: {
+    readOnly: {
+      pairingRequired: "Browsing only. Device changes require operator.pairing access.",
+      adminRequired:
+        "Browsing only. Exec approvals and node bindings require operator.admin access.",
+      pairingAndAdminRequired:
+        "Browsing only. Device changes require operator.pairing; exec approvals and node bindings require operator.admin.",
+    },
     pairing: {
       button: "Pair device",
       adminRequired: "Administrator access is required to create setup codes.",
@@ -742,6 +750,7 @@ export const en: TranslationMap = {
     },
   },
   worktrees: {
+    adminRequired: "Browsing only. Worktree changes require operator.admin access.",
     newWorktree: "New worktree",
     ownerManual: "Manual",
     ownerSession: "Session",
@@ -1593,6 +1602,7 @@ export const en: TranslationMap = {
     themeRemoved: "Custom theme removed.",
   },
   configView: {
+    adminRequired: "Configuration changes require operator.admin access.",
     categories: {
       core: "Core",
       ai: "Agent Defaults",
@@ -2573,6 +2583,7 @@ export const en: TranslationMap = {
     confirmBackup: "OpenClaw creates a verified pre-import backup before copying memory.",
     confirmImport: "Import memory",
     disconnected: "Connect to the gateway to import memory.",
+    adminRequired: "Memory import requires operator.admin access.",
     title: "Import assistant memory",
     subtitle:
       "Review Codex consolidated memory and Claude Code auto-memory before copying it into OpenClaw.",
@@ -3312,6 +3323,7 @@ export const en: TranslationMap = {
       description: "Your profile on this gateway.",
       loading: "Loading your identity…",
       profileUnavailable: "Your identity profile could not be loaded.",
+      writeRequired: "Profile editing requires operator.write access.",
       notSet: "Identity is not set.",
       setIdentity: "Set identity",
       avatar: "Avatar",
